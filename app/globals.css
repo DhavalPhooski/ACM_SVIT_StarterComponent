@@ -1,49 +1,400 @@
+/* --- Base Styles --- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg-color: #f4f7f6; 
+  --text-main: #333333;
+  --text-light: #666666;
+  --acm-blue: #0055A2; 
+  --white: #ffffff;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: var(--acm-blue);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* --- Layout Container --- */
+.page-container {
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+}
+
+.main-content {
+  flex-grow: 1;
+}
+
+/* =========================================
+   UNIQUE SECTIONS
+========================================= */
+
+/* --- 1. Hero Section --- */
+.HeroSection {
+  height: 90vh;
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
+  margin-bottom: 2rem;
+  
+  /* MAGIC CENTERING CODE */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centers vertically */
+  align-items: center;     /* Centers horizontally */
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--text-light);
+  font-weight: normal;
+  margin-bottom: 1rem;
+}
+
+.hero-description {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+/* --- 2. Events Section --- */
+.EventsSection {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  
+  /* Centering the events content */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.event-highlight-box {
+  border-top: 4px solid var(--acm-blue); /* Moved the blue line to the top for a centered look */
+  padding-top: 1.5rem;
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 500px;
+  background-color: #fafafa;
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+.event-text {
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+
+.tagLine{
+  text-align: center;
+  padding: 15rem;
+  height: 30vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tagLine p{
+  font-size: 24px;
+}
+
+/* =========================================
+   TYPOGRAPHY & BUTTONS
+========================================= */
+h1, h2, h3 {
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.title-main {
+  font-size: 3rem; /* Made it slightly bigger since it's centered in a 90vh box */
+  color: var(--acm-blue);
+  font-weight: bold;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--acm-blue);
+  color: var(--white);
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #004080;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* --- Navbar & Footer remain the same --- */
+.navbar {
+  background-color: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 500;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.hamburger-line {
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-main);
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 2rem;
+  background-color: var(--white);
+  color: var(--text-light);
+  border-top: 1px solid #eaeaea;
+}
+
+
+/* Event Page */
+.EventParent{
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  flex-direction: column; 
+}
+.EventCard{
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-content: center;
+  align-items: center; 
+  flex-direction: row; 
+}
+
+@media (max-width: 768px) {
+  .EventCard {
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet and smaller */
+@media (max-width: 1024px) {
+  .page-container {
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    max-width: 100%;
+  }
+
+  .HeroSection {
+    height: 80vh;
+    padding: 2rem;
+  }
+
+  .title-main {
+    font-size: 2.5rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+    max-width: 500px;
+  }
+
+  .EventsSection {
+    padding: 2rem 2rem;
+  }
+
+  .tagLine {
+    padding: 10rem 2rem;
+    height: 40vh;
+  }
+
+  .tagLine p {
+    font-size: 20px;
+  }
+
+  .navbar {
+    padding: 1rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .page-container {
+    margin: 1rem auto;
+    padding: 0 0.5rem;
+  }
+
+  .HeroSection {
+    height: 70vh;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .title-main {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-primary {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .EventsSection {
+    padding: 1.5rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .event-highlight-box {
+    padding: 1.5rem;
+  }
+
+  .tagLine {
+    padding: 5rem 1rem;
+    height: 50vh;
+  }
+
+  .tagLine p {
+    font-size: 18px;
+  }
+
+  .navbar {
+    padding: 0.5rem 1rem;
+    flex-direction: row;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .site-footer {
+    padding: 1rem;
+  }
+
+  .site-footer p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .HeroSection {
+    height: 60vh;
+    padding: 1rem;
+  }
+
+  .title-main {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-description {
+    font-size: 0.85rem;
+  }
+
+  .btn-primary {
+    padding: 0.6rem 1rem;
+  }
+
+  .EventsSection {
+    padding: 1rem 0.5rem;
+  }
+
+  .event-highlight-box {
+    padding: 1rem;
+  }
+
+  .tagLine {
+    padding: 3rem 0.5rem;
+    height: 40vh;
+  }
+
+  .tagLine p {
+    font-size: 16px;
+  }
+
+  .navbar {
+    padding: 0.5rem;
+  }
+
+  .site-footer {
+    padding: 0.5rem;
   }
 }
